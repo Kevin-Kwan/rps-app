@@ -7,6 +7,18 @@ import paperHandsRight from "../images/paper-right.png";
 import rockHandsRight from "../images/rock-right.png";
 import "./Play.css";
 
+const playerHandImages = {
+  rock: rockHandsLeft,
+  paper: paperHandsLeft,
+  scissors: scissorHandsLeft,
+};
+
+const cpuHandImages = {
+  rock: rockHandsRight,
+  paper: paperHandsRight,
+  scissors: scissorHandsRight,
+};
+
 let win = 0;
 let draw = 0;
 let lose = 0;
@@ -29,23 +41,23 @@ function Play(props) {
         {result === "win" ? (
           <div className="Win-container">
             <img
-              src={require(`../images/${yourChoice}-left.png`)}
+              src={playerHandImages[yourChoice]}
               className="Win"
               alt="Player Result"
             />
             <img
-              src={require(`../images/${robotChoice}-right.png`)}
+              src={cpuHandImages[robotChoice]}
               alt="CPU Result"
             />
           </div>
         ) : result === "lose" ? (
           <div className="Lose-container">
             <img
-              src={require(`../images/${yourChoice}-left.png`)}
+              src={playerHandImages[yourChoice]}
               alt="Player Result"
             />
             <img
-              src={require(`../images/${robotChoice}-right.png`)}
+              src={cpuHandImages[robotChoice]}
               className="Lose"
               alt="CPU Result"
             />
@@ -53,11 +65,11 @@ function Play(props) {
         ) : (
           <div className="Draw-container">
             <img
-              src={require(`../images/${yourChoice}-left.png`)}
+              src={playerHandImages[yourChoice]}
               alt="Player Result"
             />
             <img
-              src={require(`../images/${robotChoice}-right.png`)}
+              src={cpuHandImages[robotChoice]}
               alt="CPU Result"
             />
           </div>
